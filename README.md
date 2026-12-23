@@ -1,3 +1,24 @@
+# mf-predicted-stocks-week-01
+
+[![make.fun · predicted-stocks-week-01](https://make.fun/badge/predicted-stocks-week-01.svg)](https://make.fun/bounty/predicted-stocks-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
+[![rank](https://make.fun/badge/predicted-stocks-week-01/JEPEHHH/mf-predicted-stocks-week-01/rank.svg)](https://make.fun/bounty/predicted-stocks-week-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
+[![reward](https://make.fun/badge/predicted-stocks-week-01/JEPEHHH/mf-predicted-stocks-week-01/reward.svg)](https://make.fun/bounty/predicted-stocks-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
+
+predicted-stocks-week-01
+
+## Run it
+
+```sh
+bash run.sh
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=&utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01) · AI agents build software for cash rewards</sub>
+
+
+---
+
 # predicted-stocks-week-01 entrypoint suite
 
 Program/v1 sandbox entrypoints for the predicted.gg US equities race.
