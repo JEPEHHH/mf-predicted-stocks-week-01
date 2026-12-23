@@ -1,12 +1,12 @@
-"""Live stock trading bot starter for predicted-stocks-week-01 (Python 3.13, stdlib only).
+"""Live stock trading bot for predicted-stocks-week-01 (Python 3.13, stdlib only).
 
 Runs on your own infrastructure across the five NYSE trading sessions, tagging every order
 with client_order_id "mf1.<commit8>.<n>" for repo-to-tape attribution.
 
 Uses real predicted.gg OpenAPI endpoints only: GET /v1/account, GET /v1/positions,
 and POST /v1/orders (with required asset_class="stock" and time_in_force="day").
-Because predicted.gg serves no market data feed (Decision 4), plug in your own external
-market price feed via PRICE_FEED_URL, REFERENCE_PRICES, or REFERENCE_PRICE (or replace
+Because predicted.gg serves no market data feed, plug in your own external market price
+feed via PRICE_FEED_URL, REFERENCE_PRICES, or REFERENCE_PRICE (or replace
 resolve_market_price below).
 
 Required environment variables (never commit keys):
