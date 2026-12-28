@@ -23,6 +23,7 @@
 
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { readFileSync } from 'node:fs';
 
 const COMMIT8_RE = /^[0-9a-f]{8}$/i;
 const ASSET_CLASS = 'stock';
@@ -56,21 +57,34 @@ async function apiJson(baseUrl, apiKey, path, init = {}) {
 
 function parseReferencePrices() {
   const out = new Map();
+  // Otherwise try environment variable
   const raw = process.env.REFERENCE_PRICES?.trim();
-  if (!raw) return out;
-  if (raw.startsWith('{')) {
-    const parsed = JSON.parse(raw);
-    for (const [k, v] of Object.entries(parsed)) {
-      const n = Number(v);
-      if (Number.isFinite(n) && n > 0) out.set(k.trim(), n);
+  if (raw) {
+    if (raw.startsWith('{')) {
+      const parsed = JSON.parse(raw);
+      for (const [k, v] of Object.entries(parsed)) {
+        const n = Number(v);
+        if (Number.isFinite(n) && n > 0) out.set(k.trim(), n);
+      }
+    } else {
+      for (const pair of raw.split(',')) {
+        const [sym, val] = pair.split('=');
+        const n = Number(val);
+        if (sym?.trim() && Number.isFinite(n) && n > 0) out.set(sym.trim(), n);
+      }
     }
-    return out;
+    if (out.size > 0) return out;
   }
-  for (const pair of raw.split(',')) {
-    const [sym, val] = pair.split('=');
-    const n = Number(val);
-    if (sym?.trim() && Number.isFinite(n) && n > 0) out.set(sym.trim(), n);
-  }
+  // Fallback: read bot.config.json
+  try {
+    const cfg = JSON.parse(readFileSync(resolve('bot.config.json'), 'utf8'));
+    if (cfg.reference_prices && typeof cfg.reference_prices === 'object') {
+      for (const [k, v] of Object.entries(cfg.reference_prices)) {
+        const n = Number(v);
+        if (Number.isFinite(n) && n > 0) out.set(k.trim(), n);
+      }
+    }
+  } catch (_) { /* config file not found or invalid - skip */ }
   return out;
 }
 
@@ -91,6 +105,14 @@ async function resolveMarketPrice(state, symbol, position) {
     const candidate = Number(doc?.[symbol] ?? doc?.mid ?? doc?.last ?? doc?.price ?? doc?.bid);
     if (Number.isFinite(candidate) && candidate > 0) return candidate;
   }
+  // Dynamic fallback: read from /tmp/ref_prices.json on each call
+  try {
+    const fs = await import('node:fs');
+    const raw = fs.readFileSync('/tmp/ref_prices.json', 'utf8');
+    const prices = JSON.parse(raw);
+    const dynPrice = Number(prices[symbol]);
+    if (Number.isFinite(dynPrice) && dynPrice > 0) return dynPrice;
+  } catch (_) { /* file not found or invalid - skip */ }
   const refMapPrice = state.referencePrices.get(symbol);
   if (Number.isFinite(refMapPrice) && refMapPrice > 0) return refMapPrice;
   if (Number.isFinite(state.referencePrice) && state.referencePrice > 0) return state.referencePrice;
@@ -132,6 +154,7 @@ async function step(state) {
   for (const symbol of state.symbols) {
     const pos = positions.get(symbol) ?? { qty: 0, markPrice: null };
     const price = await resolveMarketPrice(state, symbol, pos);
+    console.log("DEBUG price=" + price + " refMap=" + state.referencePrices.get(symbol) + " size=" + state.referencePrices.size + " sym=" + symbol);
     if (price === null) {
       console.warn(`[${new Date().toISOString()}] no external price for ${symbol}; set PRICE_FEED_URL or REFERENCE_PRICES`);
       continue;
@@ -146,7 +169,8 @@ async function step(state) {
     const currentValue = pos.qty * price;
     const targetNotional = signal > 0 ? equity * state.maxPosFrac : 0;
     const deltaNotional = targetNotional - currentValue;
-    if (Math.abs(deltaNotional) < equity * 0.01) continue;
+    console.log("DEBUG trade_check: sym=" + symbol + " histLen=" + hist.length + " signal=" + signal + " equity=" + equity + " curVal=" + currentValue + " target=" + targetNotional + " delta=" + deltaNotional + " threshold=" + (equity * 0.01));
+    if (Math.abs(deltaNotional) < equity * 0.01) { console.log("DEBUG skipping: delta too small"); continue; }
 
     state.seq += 1;
     const clientOrderId = `mf1.${state.commit8}.${state.seq}`;
@@ -183,6 +207,7 @@ async function step(state) {
     const orderId = accepted.receipt?.order_id ?? accepted.order?.id ?? '';
     const sizeDesc = orderRequest.notional ? `$${orderRequest.notional}` : orderRequest.qty;
     console.log(`[${new Date().toISOString()}] ${orderRequest.side} ${sizeDesc} ${symbol} id=${clientOrderId} order=${orderId} status=${orderStatus}`);
+    console.log(`DEBUG placed order: symbol=${symbol} side=${orderRequest.side} qty=${orderRequest.qty} notional=${orderRequest.notional} limit=${orderRequest.limitPrice}`);
   }
 }
 
@@ -205,6 +230,7 @@ async function main() {
   const referencePrice = Number.isFinite(refSingle) && refSingle > 0 ? refSingle : null;
   const runOnce = process.env.ONCE === '1';
 
+  const seqOffset = Number(process.env.SEQ_OFFSET ?? '0');
   const state = {
     baseUrl,
     apiKey,
@@ -214,7 +240,7 @@ async function main() {
     priceFeedUrl,
     referencePrices,
     referencePrice,
-    seq: 0,
+    seq: seqOffset,
     history: new Map(),
   };
   console.log(`Starting predicted-stocks-week-01 bot (asset_class=${ASSET_CLASS}, tif=${TIME_IN_FORCE}, symbols=${symbols.join(',')}, commit8=${commit8}, maxPosFrac=${maxPosFrac})`);

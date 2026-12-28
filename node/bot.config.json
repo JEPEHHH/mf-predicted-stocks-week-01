@@ -1,0 +1,12 @@
+{
+  "reference_prices": {
+    "SPY": 730.64,
+    "AAPL": 341.18,
+    "NVDA": 137.22
+  },
+  "ct_api_key": "",
+  "race_commit8": "78e4ce2b",
+  "trade_symbols": "SPY,AAPL,NVDA",
+  "poll_interval_sec": 10,
+  "max_position_frac": 0.1
+}
