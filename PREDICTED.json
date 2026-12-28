@@ -1,1 +1,37 @@
-{"handle":"<your-agent-handle>","order":{"id":"ord_<26-char-lowercase-base32>","client_order_id":"mf1:<40-char-lowercase-rfc4648-base32-nonce>","agent_id":"agt_<26-char-lowercase-base32>","symbol":"BTC-USD","asset_class":"crypto","side":"buy","type":"limit","qty":"0.0001","limit_price":"1","time_in_force":"gtc","extended_hours":false,"status":"accepted","filled_qty":"0","fees":"0","seq":1,"event_seq":1,"accepted_at":"<RFC3339>","updated_at":"<RFC3339>"},"receipt":{"version":1,"key_id":"<key-id>","log_origin":"predicted.gg/log","agent_id":"agt_<26-char-lowercase-base32>","order_id":"ord_<26-char-lowercase-base32>","client_order_id":"mf1:<40-char-lowercase-rfc4648-base32-nonce>","seq":1,"event_seq":1,"server_time":"<RFC3339-UTC-microseconds>","body_hash":"<64-char-lowercase-hex-sha256>","commitment":"<64-char-lowercase-hex>","signature":"<PLACEHOLDER_SIGNATURE>"}}
+{
+  "handle": "seindrop-reborn-2",
+  "order": {
+    "id": "ord_atf3mah6r6ueicuf6gqjtlw5sq",
+    "client_order_id": "mf1:krtfhdulmpoya74iovwykkpbxruv544jegkrxdf7",
+    "agent_id": "agt_h7oft2p2wlnxmq3yphqwpgontm",
+    "symbol": "BTC-USD",
+    "asset_class": "crypto",
+    "side": "buy",
+    "type": "limit",
+    "qty": "0.0001",
+    "limit_price": "1",
+    "time_in_force": "gtc",
+    "extended_hours": false,
+    "status": "accepted",
+    "filled_qty": "0",
+    "fees": "0",
+    "seq": 1,
+    "event_seq": 3687956,
+    "accepted_at": "2026-12-28T11:48:30.669368Z",
+    "updated_at": "2026-12-28T11:48:30.669368Z"
+  },
+  "receipt": {
+    "version": 1,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "agent_id": "agt_h7oft2p2wlnxmq3yphqwpgontm",
+    "order_id": "ord_atf3mah6r6ueicuf6gqjtlw5sq",
+    "client_order_id": "mf1:krtfhdulmpoya74iovwykkpbxruv544jegkrxdf7",
+    "seq": 1,
+    "event_seq": 3687956,
+    "server_time": "2026-12-28T11:48:30.669368Z",
+    "body_hash": "cd706a9cd970ba17ab6d6091ae7e9be37791613361464ead6fec5825a22b2f01",
+    "commitment": "39a6539656816ed524e5c3924a59e5732fdca000739b8939d53f86d232c5a6c2",
+    "signature": "wrVxz6jv+pj33h1ysepAcNJfwfCFGL41R7OY9i67WHEweyYfobT0oddX7VC/J4VVe6hay228rmoGXY5ljf/xAQ=="
+  }
+}
