@@ -170,7 +170,7 @@ def resolve_market_price(state: BotState, symbol: str, pos: PositionInfo) -> flo
 
 def run_step(state: BotState) -> None:
     account = api_json(state.base_url, state.api_key, "/v1/account")
-    equity = float(account.get("equity") or 0.0)
+    equity = float(account.get("cash") or account.get("equity") or 0.0)
     if not math.isfinite(equity) or equity <= 0.0:
         raise RuntimeError("Account equity unavailable or non-positive")
 
