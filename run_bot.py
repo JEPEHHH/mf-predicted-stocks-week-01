@@ -21,7 +21,7 @@ time.sleep(2)  # Wait for server to start
 # Set up environment
 env = os.environ.copy()
 env["CT_API_KEY"] = open("/tmp/predicted_key.txt").read().strip().split(":")[1]
-env["RACE_COMMIT8"] = "fdff0aae"  # Our commit SHA first 8 chars
+env["RACE_COMMIT8"] = "7500a03a"  # Our commit SHA first 8 chars
 env["PRICE_FEED_URL"] = "http://127.0.0.1:8765/{symbol}"
 env["TRADE_SYMBOLS"] = "SPY,AAPL,NVDA"
 env["POLL_INTERVAL_SEC"] = "30"  # Fast polling during market hours
