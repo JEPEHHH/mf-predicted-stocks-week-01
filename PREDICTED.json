@@ -4,7 +4,7 @@
         "accepted_at": "2026-12-28T14:54:53.345376Z",
         "agent_id": "agt_mjtuj6g3sfmq6b6xmpkcnxzize",
         "asset_class": "crypto",
-        "client_order_id": "mf1:o23efhedp4sqyh4yzpaogahpdt4e2nltje2d7fpk",
+        "client_order_id": "mf1:bind-seindrop-trader-cshh-20261228",
         "event_seq": 4080864,
         "extended_hours": false,
         "fees": "0",
@@ -24,7 +24,7 @@
     "receipt": {
         "agent_id": "agt_mjtuj6g3sfmq6b6xmpkcnxzize",
         "body_hash": "0560fe8ec1688bfd0398cdb4cf8b1a7fefdb6e01bbaad773e5d46a4396e40663",
-        "client_order_id": "mf1:o23efhedp4sqyh4yzpaogahpdt4e2nltje2d7fpk",
+        "client_order_id": "mf1:bind-seindrop-trader-cshh-20261228",
         "commitment": "ed78f45a1023f8b88ddabf3034cb634a8ccd9c0c101abb5fe00a62dd0948a9a1",
         "event_seq": 4080864,
         "key_id": "receipt-398e9ec12bbe",
